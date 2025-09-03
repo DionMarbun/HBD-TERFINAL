@@ -1,0 +1,144 @@
+.cake-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4e2dd;
+  flex-direction: column;
+  transition: background 2.5s ease-in-out; /* transisi lebih lambat */
+}
+
+.cake-section.dark-bg {
+  background: radial-gradient(circle at center, rgba(0,0,0,0.9), rgba(0,0,0,1));
+}
+
+.cake-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-svg {
+  width: 400px;
+  height: auto;
+}
+
+/* Tulisan di atas kue */
+.wish-text {
+  font-family: "Comic Sans MS", "Poppins", sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #ab5135;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  text-align: center;
+}
+
+.wish-text.show {
+  opacity: 1;
+}
+
+/* Animasi bagian kue */
+.cake-base {
+  fill: white;
+  opacity: 0;
+  animation: baseAppear 1s forwards;
+}
+@keyframes baseAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+.cake-topping rect,
+.cake-topping path {
+  fill: #4b2e83;
+  opacity: 0;
+  animation: toppingAppear 1s forwards;
+  animation-delay: 1s;
+}
+@keyframes toppingAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+.eyes circle {
+  fill: black;
+  opacity: 0;
+  animation: eyesAppear 0.8s forwards;
+  animation-delay: 2s;
+}
+.eye-glint {
+  fill: white;
+}
+
+.mouth {
+  fill: #3a2b18;
+  opacity: 0;
+  animation: mouthAppear 0.8s forwards;
+  animation-delay: 2.5s;
+}
+.tongue {
+  fill: #c74b2c;
+  opacity: 0;
+  animation: tongueAppear 0.8s forwards;
+  animation-delay: 2.7s;
+}
+
+.candles {
+  opacity: 0;
+  animation: candlesDrop 1s forwards;
+  animation-delay: 3.5s;
+}
+@keyframes candlesDrop {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Api lilin */
+.flame {
+  fill: orange;
+  animation: flicker 0.3s infinite alternate;
+  filter: drop-shadow(0 0 10px yellow);
+}
+@keyframes flicker {
+  from {
+    transform: scaleY(1) scaleX(1);
+    fill: orange;
+  }
+  to {
+    transform: scaleY(1.2) scaleX(0.9);
+    fill: gold;
+  }
+}
+
+.wish-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.wish-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cake-wrap {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+.cake-wrap.show {
+  opacity: 1;
+}
